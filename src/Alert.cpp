@@ -9,20 +9,30 @@ AlertList::AlertList() {
     nextAlertID = 1;
 }
 
-void AlertList::addAlert(const string& ip, const string& description, int severity) {
+AlertList::~AlertList() {
+    AlertNode* current = head;
+
+    while (current != nullptr) {
+        AlertNode* next = current->next;
+        delete current;
+        current = next;
+    }
+}
+
+bool AlertList::addAlert(const string& ip, const string& description, int severity, Alert& addedAlert) {
     if (severity < 1 || severity > 100) {
         cout << "\nSeverity must be between 1 and 100.\n";
-        return;
+        return false;
     }
 
-    Alert newAlert;
-    newAlert.alertID = nextAlertID;
-    newAlert.deviceIP = ip;
-    newAlert.description = description;
-    newAlert.severity = severity;
+    
+    addedAlert.alertID = nextAlertID;
+    addedAlert.deviceIP = ip;
+    addedAlert.description = description;
+    addedAlert.severity = severity;
 
     AlertNode* newNode = new AlertNode;
-    newNode->data = newAlert;
+    newNode->data = addedAlert;
     newNode->next = nullptr;
 
     if (head == nullptr) {
@@ -36,7 +46,9 @@ void AlertList::addAlert(const string& ip, const string& description, int severi
 
         current->next = newNode;
     }
+    nextAlertID++;
     cout << "\nSecurity alert added successfully!\n";
+    return true;
 }
 
 void AlertList::displayAlerts() const {
@@ -63,19 +75,29 @@ void AlertList::displayAlerts() const {
 
 void AlertList::sortBySeverity() {
     if (head == nullptr || head->next == nullptr) {
+        cout << "\nNot enough alerts to sort.\n";
         return;
     }
 
-    for (AlertNode* current = head; current != nullptr; current = current->next) {
-        for (AlertNode* current = head; current != nullptr; current = current->next) {
+    bool swapped;
+
+    do {
+        swapped = false;
+
+        AlertNode* current = head;
+
+        while(current->next != nullptr) {
             if (current->data.severity < current->next->data.severity) {
                 Alert temp = current->data;
                 current->data = current->next->data;
                 current->next->data = temp;
 
+                swapped = true;
             }
+
+            current = current->next;
         }
-    } 
+    } while (swapped);
 
     cout << "\nAlerts sorted by severity (highest first).\n";
 }

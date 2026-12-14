@@ -24,8 +24,9 @@ class AlertList {
 
     public:
         AlertList();
+        ~AlertList();
 
-        void addAlert(const string& ip, const string& description, int severity);
+        bool addAlert(const string& ip, const string& description, int severity, Alert& addedAlert);
 
         void displayAlerts() const;
         void sortBySeverity();

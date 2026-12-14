@@ -27,6 +27,7 @@ class Network {
         void BFS(const string& startIp) const;
         void DFS(const string& startIp) const;
 
+        void Dijkstra(const string& startIP, const string& destinationIP) const;
 };
 
 

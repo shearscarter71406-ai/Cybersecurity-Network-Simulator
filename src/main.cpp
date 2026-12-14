@@ -3,6 +3,7 @@
 #include <limits>
 #include "Device.h"
 #include "Network.h"
+#include "SecurityManager.h"
 
 using namespace std;
 
@@ -29,7 +30,15 @@ void displayMenu() {
     cout << "6. Add Network Connection\n";
     cout << "7. Breadth-First Search (BFS)\n";
     cout << "8. Depth-First Search (DFS)\n";
-    cout << "9. Exit\n";
+    cout << "9. Find Lowest-Risk Path (Dijkstra)\n";
+    cout << "10. Add Security Alert\n";
+    cout << "11. Display Incoming Alerts (FIFO)\n";
+    cout << "12. Transfer Alerts to Priority Queue\n";
+    cout << "13. Process Highest-Severity Alert\n";
+    cout << "14. Display Pending Priority Alerts\n";
+    cout << "15. Display Alert History\n";
+    cout << "16. Sort Alert History\n";
+    cout << "17. Exit\n";
     cout << "================================\n";
     cout << "Enter your choice: ";
 }
@@ -37,6 +46,7 @@ void displayMenu() {
 int main() {
     DeviceTable deviceTable;
     Network network;
+    SecurityManager securityManager;
 
     int choice = 0;
 
@@ -196,8 +206,69 @@ int main() {
                 break;
             }
 
+            case 9: {
+                string startIP, destinationIP;
+
+                cout << "\nEnter starting device IP: ";
+                cin >> startIP;
+
+                cout << "Enter destination device IP: ";
+                cin >> destinationIP;
+
+                network.Dijkstra(startIP, destinationIP);
+                break;
+            }
+
+            case 10: {
+                string ip;
+                string description;
+                int severity;
+
+                cout << "\nEnter device IP: ";
+                cin >> ip;
+
+                cout << "Enter alert description: ";
+                getline(cin >> ws, description);
+
+                cout << "Enter severity (1-100): ";
+
+                if (!(cin >> severity)) {
+                    cout << "Invalid severity.\n";
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    break;
+                }
+                securityManager.addAlert(ip, description, severity);
+                break;
+            }
+
+            case 11: {
+                securityManager.displayIncomingAlerts();
+                break;
+            }
+
+            case 12:
+                securityManager.transferIncomingAlerts();
+                break;
+
+            case 13:
+                securityManager.processNextAlerts();
+                break;
+
+            case 14:
+                securityManager.displayPendingAlerts();
+                break;
+
+            case 15:
+                securityManager.displayAlertHistory();
+                break;
+
+            case 16:
+                securityManager.sortAlertHistory();
+                break;
+
             // Exit
-            case 9:
+            case 17:
                 cout << "\nShutting down the simulator...\n";
                 break;
 
@@ -205,7 +276,7 @@ int main() {
                 cout << "\nInvalid choice. Try again.\n";
         }
 
-    } while (choice != 9);
+    } while (choice != 17);
 
     cout << "\nExiting the Cybersecurity Network Defense Simulator. Goodbye!\n";
 

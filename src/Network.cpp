@@ -23,7 +23,7 @@ int Network::findDeviceIndex(const string& ip) const {
 }
 
 bool Network::addVertex(const string& ip) {
-    if (deviceCount >= MAX_DEVICES) {
+    if (deviceCount >= MAX_DEVICES || findDeviceIndex(ip) != -1) {
         return false;
     }
 
@@ -44,9 +44,9 @@ bool Network::removeVertex(const string& ip) {
         devices[i] = devices[i + 1];
     }
     //Remove matrix row
-    for (int i = 0; i < deviceCount; i++) {
-        for (int j = index; j < deviceCount - 1; j++) {
-            adjacencyMatrix[i][j] = adjacencyMatrix[i][j + 1];
+    for (int i = index; i < deviceCount - 1; i++) {
+        for (int j = 0; j < deviceCount; j++) {
+            adjacencyMatrix[i][j] = adjacencyMatrix[i + 1][j];
         }
     }
     //Remove matrix column
@@ -166,5 +166,88 @@ void Network::DFS(const string& startIP) const {
     DFSHelper(start, visited);
 
     cout << endl;
+
+}
+
+
+void Network::Dijkstra(const string& startIP, const string& destinationIP) const {
+    int start = findDeviceIndex(startIP);
+    int destination = findDeviceIndex(destinationIP);
+
+    if (start == -1 || destination == -1) {
+        cout << "\nStarting or destintation devices not found.\n";
+        return;
+    }
+
+    const int INF = 1000000000;
+
+    int distance[MAX_DEVICES];
+    int previous[MAX_DEVICES];
+    bool visited[MAX_DEVICES] = {};
+
+    for (int i = 0; i < deviceCount; i++) {
+        distance[i] = INF;
+        previous[i] = -1;
+    }
+
+    distance[start] = 0;
+
+    for (int count = 0; count < deviceCount; count++) {
+        int current = -1;
+        int smallestDistance = INF;
+        
+        for (int i = 0; i < deviceCount; i++) {
+            if (!visited[i] && distance[i] < smallestDistance) {
+                smallestDistance = distance[i];
+                current = i;
+            }
+        }
+
+        if (current == -1) {
+            break;
+        }
+
+        visited[current] = true;
+
+        for (int i = 0; i < deviceCount; i++) {
+            int weight = adjacencyMatrix[current][i];
+
+            if (weight > 0 && !visited[i]) {
+                int newDistance = distance[current] + weight;
+
+                if (newDistance < distance[i]) {
+                    distance[i] = newDistance;
+                    previous[i] = current;
+                }
+            }
+        }
+    }
+
+    if (distance[destination] == INF) {
+        cout << "\nNo path exists between these devices.\n";
+        return;
+    }
+
+    int path[MAX_DEVICES];
+    int pathLength = 0;
+
+    int current = destination;
+
+    while (current != -1) {
+        path[pathLength++] = current;
+        current = previous[current];
+    }
+
+    cout << "\nLowest-risk path: ";
+
+    for (int i = pathLength - 1; i >= 0; i--) {
+        cout << devices[path[i]];
+
+        if (i > 0) {
+            cout << " -> ";
+        }
+    }
+
+    cout << "\nTotal connection risk: " << distance[destination] << endl;
 
 }
