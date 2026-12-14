@@ -5,12 +5,15 @@
 A C++ console application that simulates a small computer network and demonstrates how data structures and algorithms can be applied to cybersecurity.
 
 ## Features
-- Network device management
-- Security alert generation and management
-- Threat prioritization
-- Network connectivity analysis
-- Risk-based pathfinding
-- Security alert sorting
+- Add, search, remove, and display network devices.
+- Manage network connections and display network topology.
+- Analyze network connectivity using BFS and DFS.
+- Calculate the lowest-risk path between devices using Dijkstra's algorithm.
+- Generate and manage security alerts.
+- Organize incoming alerts using a FIFO queue.
+- Prioritize security alerts based on severity.
+- Process the highest-severity alerts first.
+- Maintain and sort security alert history.
 
 ## Data Structures and Algorithms
 - Linked Lists
