@@ -16,20 +16,38 @@ A C++ console application that simulates a small computer network and demonstrat
 - Maintain and sort security alert history.
 
 ## Data Structures and Algorithms
-- Linked Lists
-- Queues
+- Linked Lists: Maintains a history of security alerts.
+- Queues: Processes incoming alerts in first-in, first-out order.
 - Priority Queues
-- Hash Tables
-- Graphs
-- Breadth-First Search (BFS)
-- Depth-First Search (DFS)
-- Dijkstra's Algorithm
-- Sorting Algorithms
+- Hash Tables: Stores network devices and allows efficient IP address lookup.
+- Graphs: Represents network devices and their connections.
+- Breadth-First Search (BFS): Explores connected network devices.
+- Depth-First Search (DFS): Traverses network connections.
+- Dijkstra's Algorithm: Finds the path with the lowest total connection risk.
+- Sorting Algorithms: Organizes security alerts by severity.
 
 ## Technologies
 - C++
 - Visual Studio Code
 - Git and GitHub
+
+## Compilation
+Compile with:
+g++ -std=c++17 -Wall -Wextra -Iinclude src/main.cpp src/Device.cpp src/Network.cpp src/Alert.cpp src/SecurityManager.cpp -o simulator
+
+Run with:
+.\simulator.exe
+
+## Testing
+- Device creation, searching, removal, and duplicate prevention.
+- Network connections and invalid connection handling.
+- BFS and DFS network traversal.
+- Dijkstra's lowest-risk path calculation.
+- Security alert creation and severity validation.
+- FIFO incoming alert processing.
+- Priority queue alert processing.
+- Alert history management and sorting.
+- Empty queue handling.
 
 ## Author
 Carter Shears
